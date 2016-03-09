@@ -6,6 +6,6 @@ Data should be in a directory structure that looks like this: `YYYY/MM/DD`. Plea
 #Data Formats
 ## Binary files
 
-# TDMS files
+## TDMS files
 
-# Matlab files
+## Matlab files
