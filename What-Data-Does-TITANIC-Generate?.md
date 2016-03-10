@@ -1,6 +1,6 @@
 TITANIC is a collection of several different scripts that each generate different types of output. 
 
-The following scripts are included in AdminCodeTester:
+This page describes the data produced by the main files (these are included in AdminCodeTester):
 
 # `TowerRunAnalysis`
 ## Raw data
@@ -12,11 +12,25 @@ The very raw data from the met tower data system are written out in a standardiz
 These plots can be used to manually check the performance of an instrument and the associated QC process.
 
 ## Data plots
+In `\local\M5twr\2015\07\29\summary_data` you'll find several plots per data file. These plots depend a bit on the instrumentation on the met tower. If your data file was $file, you'll find .fig and .png versions of:
+* `$file_profiles.*`: vertically-resolved profiles of data
+* `$file_sonic_anemometer_spectra.*`: spectra from sonic anemometers
+* `$file_status.*`: visual overview of every channel
+* `$file_structure_function.*`: structure functions from sonic anemometers
+* `$file_timing.*`: visual overview of the time interval between samples 
+
+These files are also copied to \local\M5Twr\QCReports as follows:
+* `$file_profiles.*` becomes `M5_profiles.png`
+* * `$file_status.*` becomes `M5_status.png`
+The idea of this is to allow these files to be used on a webpage as they have a static name but are continually updated.
+
+## Summary files
+In `\local\M5twr\2015\07\29\summary_data` you'll find other files, including:
+* `$file_QC_overview.html`: an overview of the results as a standard web page
+* `$file.mat`: processed data
 
 ## Log files
-A log file is generated in `\local\QCReports`. This log includes a lot of information about the data processing. It can be useful for identifying problems with data files.
-
-## Web data
+A log file is generated in `\local\QCReports` called `M5_config_TDMS_log.txt`. This log includes a lot of information about the data processing. It can be useful for identifying problems with data files.
 
 # `TowerPlotSummaryData`
 
