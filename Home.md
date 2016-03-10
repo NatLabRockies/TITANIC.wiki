@@ -9,8 +9,8 @@ TITANIC can:
 * Carry out basic quality control
 * Analyze data to quantify the conditions that are being measured by the tower
 * Produce statistics and data about those conditions, including
-** mean wind speed and direction
-** turbulence parameters
+  * mean wind speed and direction
+  * turbulence parameters
 ** thermodynamics parameters, including stability
 * Create plots and web pages for each data file
 * Push data to an archive
