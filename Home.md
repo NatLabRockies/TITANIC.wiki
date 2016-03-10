@@ -9,10 +9,10 @@ TITANIC can:
 * Carry out basic quality control
 * Analyze data to quantify the conditions that are being measured by the tower
 * Produce statistics and data about those conditions, including
-  * mean wind speed and direction
-  * turbulence parameters
-** thermodynamics parameters, including stability
+ * mean wind parameters, like speed and direction, shear, and veer.
+ * turbulence parameters, such as turbulence intensity, dissipation rates, and structure functions. 
+ * thermodynamics parameters, such as virtual potential temperature, monin-obukhov length, and Richardson number.
 * Create plots and web pages for each data file
 * Push data to an archive
 
-There are several different codes included in TITANIC. Follow the links on the right of this page to find out more about what TITANIC can do.
+There are several different codes included in TITANIC that can have different purposes. Follow the links on the right of this page to find out more about what TITANIC can do.
