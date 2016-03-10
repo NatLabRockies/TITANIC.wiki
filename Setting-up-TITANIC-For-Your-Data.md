@@ -1,9 +1,9 @@
 You should only really need to change a few files to make TITANIC work with your data. These files are:
-1. AdminCodeTester.m
-2. M5_configuration.m
-3.
-4.
-5. 
+ 1. AdminCodeTester.m
+ 2. M5_configuration.m
+ 3. 
+ 4. 
+ 5. 
 
 
 
