@@ -4,14 +4,14 @@ The tower configuration file describes how the tower is set up, the data files, 
 The first part of the tower configuration file includes general information about the tower.
 * `tower.name = 'M5';` descriptive name for the tower
 * `tower.id = '4.0';` some form of ID for the tower location
-* `tower.baseheight= 1845;` height of base above sea level [m]
-
+* `tower.baseheight = 1845;` height of base above sea level [m]
 * `tower.UTCoffset = -7` offset from local to UTC, not including daylight savings time
 * `tower.timezone = 'MST';` local time zone, in this case Mountain Standard Time
 
-* `tower.daq.freq.value(1) = 20;` the base frequency that the DAQ runs at. Note that this should be the highest frequency.
-* `tower.daq.freq.fromdate(1,:) = [0 0 0 0 0 0]`
-* `tower.daq.duration.value(1) = 10; 		% interval duration in minutes`
+The next section includes some information about the DAS.
+* `tower.daq.freq.value(1) = 20;` the base frequency that the DAS runs at. Note that this should be the highest frequency.
+* `tower.daq.freq.fromdate(1,:) = [0 0 0 0 0 0]` 
+* `tower.daq.duration.value(1) = 10;` the duration of the acqusition in minutes.
 * `tower.daq.duration.fromdate(1,:) = [0 0 0 0 0 0];`
 
 # File Information
