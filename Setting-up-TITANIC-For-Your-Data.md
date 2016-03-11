@@ -36,30 +36,20 @@ The first part of the tower configuration file includes general information abou
 * `tower.daq.duration.fromdate(1,:) = [0 0 0 0 0 0];`
 
 ### File Information
-`tower.processing.datafile` contains all of the information needed to read in a file. This varies a bit depending on the file type.
+`tower.processing.datafile` contains all of the information needed to read in a file. The information varies a bit depending on the file type, as described below.
 
 #### NWTC TDMS Files
-tower.processing.datafile.type = 'NWTC_TDMS';
-tower.processing.datafile.extension = '*.tdms';
-tower.processing.datafile.dateFormatStr = 'mm_dd_yyyy_HH_MM_SS';
+* `tower.processing.datafile.type = 'NWTC_TDMS';`
+* `tower.processing.datafile.extension = '*.tdms';`
+* `tower.processing.datafile.dateFormatStr = 'mm_dd_yyyy_HH_MM_SS';`
 
 ### Profile Information
 
 #### Wind speed and direction profiles
 Wind speed / direction pairs are required to calculate mean wind directions from cup and vane pairs. Column 1 is the number of the datastream giving speed, column 2 is the number of the datastream giving wind direction. If no direction data is available, use 'NaN' in the second column.
-tower.veldirpairs = [65 NaN; ...
-    66 40;...
-    67 NaN;...
-    68 41;...
-    69 NaN;...
-    70 NaN;...
-    71 42;...
-    72 NaN;...
-    73 43;...
-    74 44];
+* `tower.veldirpairs = [65 NaN; 66 40; 67 NaN];` defines three sets of cups and vanes (with only a cup at one height).
 
-If there are no cups and vanes on the tower, replace this with
-tower.veldirpairs = [];
+If there are no cups and vanes on the tower, replace this with `tower.veldirpairs = []`;
 
 `tower.veldetrendingorder = 0` sets the order of detrending used to calculate turbulence from the cups.
 
@@ -74,47 +64,44 @@ Define channels used for temperature profiles
 * `tower.thermodynamics.DPT = [35 34 33];` the channel number of the dewpoint temperatures. Could be `[]`.
 
 #### SONIC ANEMOMETERS
-Define the sonic anemometer u, v, w, T channels.
-tower.sonicrotationmethod = 'pitchnyaw';    % method used for rotation
-tower.sonicdetrendingorder = 0;
-tower.sonicinterpmethod = 'linear';
-tower.sonicpassrate = 0.92;
-tower.sonicrotaterate = 0.95;
-tower.sonictype = {'ATIK';'ATIK';'ATIK';'ATIK';'ATIK';'ATIK'};
-% apply despiking to the sonics? (true / false matrix)
-tower.sonicdespike = [1 1 1 1 1 1];
-% tower.sonicpairs = u,v,w,T,x acc,y acc,z acc
-tower.sonicpairs = [6 7 8 9 45 46 47;...
-    10 11 12 13 48 49 50;...
-    14 15 16 17 51 52 53;...
-    18 19 20 21 54 55 56;...
-    22 23 24 25 57 58 59;...
-    26 27 28 29 60 61 62];
+Define how to treat the sonic anemometer data.
+* `tower.sonicrotationmethod = 'pitchnyaw';` defines the method used to rotate sonic anemometer data
+* `tower.sonicdetrendingorder = 0;` defines the detrending to use to calculate turbulence
+* `tower.sonicinterpmethod = 'linear';` defines the method to use to fill in gaps in the time series
+* `tower.sonicpassrate = 0.92;` defines the fraction of data required to get wind speeds and directions from the sonic [0-1].
+* `tower.sonicrotaterate = 0.95;` defines the fraction of data required before the sonic data will be rotated (required to get turbulence information from the sonic) [0-1].
+* `tower.sonictype = {'ATIK';'ATIK';'ATIK';'ATIK';'ATIK';'ATIK'};` is the type of sonic at each level. Currently implemented types include ATI k-types, and CSAT3. New types should be added in `SubFlowFromUxUyUz.m`.
+* `tower.sonicdespike = [1 1 1 1 1 1];` apply despiking to the sonics? (true / false matrix)
+* tower.sonicpairs is a matrix for each sonic. It includes [u,v,w,T, acceleration in x, acceleration in x, acceleration in x]. Each sonic needs its own line. For example, `tower.sonicpairs = [6 7 8 9 45 46 47; 10 11 12 13 48 49 50;];` describes two sonic anemometers. This can be replaced with `tower.sonicpairs = [];`, or if the sonics only deliver wind speed (no accelerometers), with `tower.sonicpairs = [1 2 3 4 NaN NaN NaN];`.
 
 #### RICHARDSON NUMBER
-Wind speed, wind direction and temperature pairs are required to calculate a Richardson number. Data below are given as the index of the wind speed instruments to calculate the richardson number across, e.g. instrument 12 to 31, etc.
-tower.richardsonpairs = [71 66;...  % tip-to-tip
-    74 66;...   % ground-to-top
-    74 68;...   % ground-to-hub
-    71 73];     % tip-to-10 m
+Wind speed, wind direction, and temperature pairs are required to calculate a Richardson number. Data below are given as the index of the wind speed instruments to calculate the richardson number across, e.g. instrument 12 to 31, etc.
+* `tower.richardsonpairs = [71 66;...  % tip-to-tip
+      74 66;...   % ground-to-top
+      74 68;...   % ground-to-hub
+      71 73];     % tip-to-10 m`
 
 This can also be replaced with `tower.richardsonpairs = [];`.
 
 #### SHEAR
-tower.shearpairs{1} = [71 66];              % tip to tip
+Shear is a measure of the variation of wind speed with height.
+* `tower.shearpairs{6} = [68 71 73 74];` is the list of the channels of the wind speed sensors (cups only) that can be used to estimate the power law exponent. There is no need for this to be in height order.
 
 This can also be replaced with `tower.shearpairs{1} = [];`.
 
-% PRECIPITATION
-* `tower.precipsensor = 64;`
+#### PRECIPITATION
+* `tower.precipsensor = 64;` is the channel number of a precipitation sensor. This is useful for detecting periods when other sensors might not be able to measure properly.
 
 This can also be replaced with `tower.precipsensor = [];`.
 
-% profiles to display
-% datastreams to plot as part of a velocity profile
-tower.velprofile = [65 66 67 68 69 70 71 72 73 74];
-% datastreams to plot as part of a tempeature profile
-tower.tempprofile = [30 31 32];
+N.B. the precipitation sensor is currently assumed to be a Vaisala DRD11a. You may need to adjust `FirstLook.m` so that the precipitation is correctly handled for your sensor. Search for "% IS IT RAINING?" in `FirstLook.m`. The output of the precipitation sensor is assumed to be some kind of relative rate (not absolute measure). This could be changed in future versions.
+
+#### Profiles
+The datastreams to plot as part of a velocity profile are also listed.
+* `tower.velprofile = [65 66 67 68 69 70 71 72 73 74];` is the channel list of velocity sensors (cups)
+* `tower.tempprofile = [30 31 32];` is the channel list of temperature sensors.
+
+This can also be replaced with `tower.velprofile = [];` and `tower.tempprofile = [];`.
 
 ### Sensor Information
 You will need to provide details for every single instrument on the tower. This takes some time to work through, but once you've done one or two you'll get the idea. 
@@ -147,7 +134,6 @@ Using the example of the M5 tower, let's define the first instrument in the data
 Some data streams might also include the following:
 * `datastream{30}.instrument.skipnsamples = 20;` allows instruments with different refresh rates to be included in the same file. In this case, we only use every 20th data record. In the example of the M5 tower, we have sonic anemometers who are sampled at 20 Hz, and cup anemometers who are also sampled at 20 Hz. However, the cup anemometer data is only refreshed every second. Therefore, we only take the data every second; this prevents incorrect statistics.
 
-
 ## Reading your data in
 After line 600 of `Firstlook.m`, you'll see a series of different ways (cases) to read in raw data. Ways that are currently supported include:
 * NWTC-specific formats:
@@ -167,4 +153,4 @@ You'll also need to identify your data files as using your custom case in the co
 * `tower.processing.datafile.extension = '*.tdms';`
 * `tower.processing.datafile.dateFormatStr = 'mm_dd_yyyy_HH_MM_SS';`
 
-You can use the .processing.datafile. structure to store whatever information will make it easier to read your files.
+You can use the `tower.processing.datafile` structure to store whatever information will make it easier to read your files.
