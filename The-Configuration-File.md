@@ -26,7 +26,7 @@ The first part of the tower configuration file includes general information abou
 
 ## Wind speed and direction profiles
 Wind speed / direction pairs are required to calculate mean wind directions from cup and vane pairs. Column 1 is the number of the datastream giving speed, column 2 is the number of the datastream giving wind direction. If no direction data is available, use 'NaN' in the second column.
-* `tower.veldirpairs = [65 NaN; 66 40; 67 NaN];` defines three sets of cups and vanes (with only a cup at one height).
+* `tower.veldirpairs = [65 NaN; 66 40];` defines two sets of cups and vanes (with just a cup at one height).
 
 If there are no cups and vanes on the tower, replace this with `tower.veldirpairs = []`;
 
