@@ -1,3 +1,11 @@
+In order to automate TITANIC on a windows server, you'll need to:
+1. Compile TITANIC
+2. Pass information to TITANIC about the data to be processed, and
+3. Run the compiled TITANIC automatically using scheduled tasks.
+
+These steps are described in the following text.
+
+# Compiling the Matlab scripts
 In `MATLAB source code\compiler_projects` you'll find five sort-of-make files that will compile the MATLAB scripts (if you have the matlab compiler toolbox). The make files are:
 
 1. `makeTowerRunAnalysis.m`, which is the script to analyze a block of raw data files
@@ -8,3 +16,5 @@ In `MATLAB source code\compiler_projects` you'll find five sort-of-make files th
 6. `makeAll.m`, which runs all of the above.
 
 In each file you will need to modify the paths; search for "blah" and replace this as required. You should not need to modify anything else. Then run `makeAll`.
+
+# Install the MATLAB MCR
