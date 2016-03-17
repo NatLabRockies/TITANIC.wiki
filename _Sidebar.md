@@ -6,7 +6,7 @@ Using TITANIC
 * [Setting up TITANIC for your data](https://github.com/NREL/TITANIC/wiki/Setting-up-TITANIC-For-Your-Data)
   * [The Configuration File](https://github.com/NREL/TITANIC/wiki/The-Configuration-File)
   * [Admin tools](https://github.com/NREL/TITANIC/wiki/Administrative-Tools)
-* [What Data Does TITANIC Generate?](https://github.com/NREL/TITANIC/wiki/What-Data-Does-TITANIC-Generate%3F)
+* [Output data](https://github.com/NREL/TITANIC/wiki/Output-Data)
 
 FAQ
 * [Getting started](https://github.com/NREL/TITANIC/wiki/FAQ:-Getting-Started)
