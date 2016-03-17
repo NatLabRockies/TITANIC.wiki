@@ -1,8 +1,8 @@
 TITANIC is a collection of several different scripts that each generate different types of output. 
 
-This page describes the data produced by the main files (these are included in AdminCodeTester):
+This page describes the data produced by the scripts and functions called by `AdminCodeTester`.
 
-# `TowerRunAnalysis`
+# Output from `TowerRunAnalysis()`
 ## Raw data
 The very raw data from the met tower data system are written out in a standardized matlab format. If the data were read in from `\local\M5twr\2015\07\29`, you'll find these files in `\local\M5twr\2015\07\29\raw_data`. The use of a standardized format makes it much easier and faster to reuse this data at a later time.
 
@@ -21,7 +21,7 @@ In `\local\M5twr\2015\07\29\summary_data` you'll find several plots per data fil
 
 These files are also copied to \local\M5Twr\QCReports as follows:
 * `$file_profiles.*` becomes `M5_profiles.png`
-* * `$file_status.*` becomes `M5_status.png`
+* `$file_status.*` becomes `M5_status.png`
 The idea of this is to allow these files to be used on a webpage as they have a static name but are continually updated.
 
 ## Summary files
