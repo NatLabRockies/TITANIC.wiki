@@ -3,7 +3,7 @@ What is TITANIC?
 
 Using TITANIC
 * [How TITANIC fits in a data processing workflow](https://github.com/NREL/TITANIC/wiki/How-Does-TITANIC-Fit-in-a-Data-Processing-Workflow%3F)
-* [Setting up TITANIC for your data](https://github.com/NREL/TITANIC/wiki/Setting-up-TITANIC-For-Your-Data)
+* [Setting up TITANIC for your data](https://github.com/NREL/TITANIC/wiki/Setting-up-TITANIC)
   * [The Configuration File](https://github.com/NREL/TITANIC/wiki/The-Configuration-File)
   * [Admin tools](https://github.com/NREL/TITANIC/wiki/Administrative-Tools)
 * [Output data](https://github.com/NREL/TITANIC/wiki/Output-Data)
