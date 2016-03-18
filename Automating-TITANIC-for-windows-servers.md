@@ -1,7 +1,7 @@
 In order to automate TITANIC on a windows server, you'll need to:
 
 1. Compile TITANIC  
-2. Install MATLAB's MCR engine
+2. Install MATLAB's runtime engine
 3. Pass information to TITANIC about the data to be processed, and  
 4. Run the compiled TITANIC automatically using scheduled tasks.
 
@@ -19,4 +19,5 @@ In `MATLAB source code\compiler_projects` you'll find five sort-of-make files th
 
 In each file you will need to modify the paths; search for "blah" and replace this as required. You should not need to modify anything else. Then run `makeAll`.
 
-# Install the MATLAB MCR
+# Install the MATLAB Runtime
+The MATLAB runtime can be found at http://www.mathworks.com/products/compiler/mcr/index.html. Follow the instructions there to download it and add it to your paths / environment.
