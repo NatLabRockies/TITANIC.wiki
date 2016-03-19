@@ -7,7 +7,10 @@ Using TITANIC
   * [The Configuration File](https://github.com/NREL/TITANIC/wiki/The-Configuration-File)
   * [Admin tools](https://github.com/NREL/TITANIC/wiki/Administrative-Tools)
 * [Automating TITANIC](https://github.com/NREL/TITANIC/wiki/Automating-TITANIC-for-windows-servers)
-* [Output data](https://github.com/NREL/TITANIC/wiki/Output-Data)
+
+Output Data
+* [Overview of output data](https://github.com/NREL/TITANIC/wiki/Output-Data)
+
 
 FAQ
 * [Getting started](https://github.com/NREL/TITANIC/wiki/FAQ:-Getting-Started)
