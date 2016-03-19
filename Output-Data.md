@@ -4,7 +4,9 @@ This page describes the data produced by the scripts and functions called by `Ad
 
 # Output from `TowerRunAnalysis()`
 ## Raw data
-The very raw data from the met tower data system are converted into a standardized matlab format. If the data were read in from `\local\M5twr\2015\07\29`, you'll find these files in `\local\M5twr\2015\07\29\raw_data`. The use of a standardized format makes it much easier and faster to reuse this data at a later time.
+The very raw data from the met tower data system are converted into a standardized matlab format. If the data were read in from `\local\M5twr\2015\07\29`, you'll find these files in `\local\M5twr\2015\07\29\raw_data`. The use of a standardized format makes it much easier and faster to reuse this data at a later time. 
+
+See [MATLAB High-Frequency Data](https://github.com/NREL/TITANIC/wiki/Matlab-High-Frequency-Data) for details of the file content.
 
 ## Sensor time series plots
 `TowerRunAnalysis` checks for the presence of a `signals` directory in each data folder. If there's no directory of that name, it will generate plots of the raw and QC'd time series for each signal. You'll find one matlab figure and one png file per channel in `\local\M5twr\2015\07\29\signals`. 
@@ -27,7 +29,7 @@ The idea of this is to allow these files to be used on a webpage as they have a 
 ## Summary files
 In `\local\M5twr\2015\07\29\summary_data` you'll find other files, including:
 * `$file_QC_overview.html`: an overview of the results as a standard web page
-* `$file.mat`: processed data
+* `$file.mat`: processed data. See [MATLAB 10-Minute Summary and Derived Data Files](https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data) for details of the .mat file content.
 
 ## Log files
 A log file is generated in `\local\QCReports` called `M5_config_TDMS_log.txt`. This log includes a lot of information about the data processing. It can be useful for identifying problems with data files.
