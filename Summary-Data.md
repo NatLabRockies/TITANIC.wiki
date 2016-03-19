@@ -1,7 +1,7 @@
 # Low-frequency (10-minute) time-series data files
 
-The ten-minute summary data described in https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data can be concatenated together to create a low-frequency time-series. As with the high-frequency data, this data may be available in a MATLAB
-format or as ASCII.
+The ten-minute summary data described in https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data can be concatenated together to create a low-frequency time-series. As with the high-frequency data, this data may be available in a [[MATLAB
+format|matlab-files]] or as [[ASCII|ascii-files]].
 
 ## MATLAB files
 
@@ -144,8 +144,8 @@ Quality-control codes are also used, but have been simplified in the text file c
 
 - **1**: pass
 
--**0**: flag
+- **0**: flag
 
--**-1**: fail.
+- **-1**: fail.
 
 Missing data are given the value **-999**. The reader is requested to confirm the data format (e.g. integer or _n_-digit precision) before filtering to remove missing data.
