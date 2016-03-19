@@ -5,6 +5,7 @@ Using TITANIC
 * [How TITANIC fits in a data processing workflow](https://github.com/NREL/TITANIC/wiki/How-Does-TITANIC-Fit-in-a-Data-Processing-Workflow%3F)
 * [Setting up TITANIC](https://github.com/NREL/TITANIC/wiki/Setting-up-TITANIC)
   * [The Configuration File](https://github.com/NREL/TITANIC/wiki/The-Configuration-File)
+  * [The Calibration File](https://github.com/NREL/TITANIC/wiki/The-Calibration-File)
   * [Admin Tools](https://github.com/NREL/TITANIC/wiki/Administrative-Tools)
 * [Automating TITANIC](https://github.com/NREL/TITANIC/wiki/Automating-TITANIC-for-windows-servers)
 
