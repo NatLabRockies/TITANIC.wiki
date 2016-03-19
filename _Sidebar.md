@@ -12,7 +12,7 @@ Output Data
 * [Overview of Output Files](https://github.com/NREL/TITANIC/wiki/Output-Data)
 * [MATLAB High-Frequency Data](https://github.com/NREL/TITANIC/wiki/Matlab-High-Frequency-Data)
 * [MATLAB 10-Minute Summary and Derived Data Files](https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data)
-* [10-Minute Time-Series Files](https://github.com/NREL/TITANIC/wiki/Summary-Data)
+* [MATLAB and ASCII 10-Minute Time-Series Files](https://github.com/NREL/TITANIC/wiki/Summary-Data)
 
 FAQ
 * [Getting Started](https://github.com/NREL/TITANIC/wiki/FAQ:-Getting-Started)
