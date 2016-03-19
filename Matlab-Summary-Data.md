@@ -1,0 +1,131 @@
+# Low-frequency (10-minute) time-series data files
+
+The ten-minute summary data described in ?? can be concatenated together to create a low-frequency time-series. As
+with the high-frequency data, this data may be available in a MATLAB
+format or as ASCII.
+
+## MATLAB files
+
+A MATLAB data file will be created that contains a single structure
+`all_data`. The fields in the structure will be the same as the fields in the 10-minute data files, but will be arrays of the data collected in
+each 10-minute interval. For example:
+
+- `all_data.Raw_<Channel_name>_<z>m_mean`
+
+ - `…_mean.val` Array of mean values during each
+        10-minute interval, after removing data outside of
+        manufacturer’s limits.
+
+ - `…_mean.date`. Array of serial date numbers of
+        the start of the 10-minute interval.
+
+ - `…_mean.label`. Text string to use as a label
+        for charts, etc.
+
+ - `…_mean.units`. Text string containing a
+        LaTeX-formatted string describing the units, e.g. `'m s^{-1}'`.
+
+ - `…_mean.height`. The height _z_ above
+        ground [m].
+
+ - `…_mean.npoints`. Array of the number of
+        points in each 10-minute interval.
+
+ - `…_mean.flags`. Cell array of QC codes.
+
+There is another important variable in this file:
+
+- `all_data.version`
+
+ - `.version.val` Array of the code version that
+        was used to prepare the data from this time interval.
+
+### Example: checking the version of the data
+
+Task: Check which version of the data processing software were used to
+create the data.
+
+Find the unique values in the `all_data.version`
+array. The values in this array should be identical:
+
+    >> unique(all_data.version.val)
+    1.21
+
+### Example: plotting the time series of wind speed
+
+Task: plot the wind speed at 80 m above ground against time.
+
+First, start by checking the variables in the workspace, remembering
+that the data is delivered as a large structure:
+
+    >> who
+    Your variables are:
+
+    M4      tend    tstart 
+    >> M4
+
+Note the name of the variable for horizontal wind speed at 80 m above
+ground. Assume for this example that it is
+`M4.Wind_Speed_Cup_80m`. Next, plot the value versus
+time:
+
+    figure
+    plot(M4.Wind_Speed_Cup_80m.date, M4.Wind_Speed_Cup_80m.val,'k-')
+    datetick('x')
+    xlabel('Date')
+    ylabel('Wind Speed [m/s]')
+
+This plot includes all data, with no filtering for quality.
+
+### Example: plotting only good data
+
+Continuing from the previous plot, we need to find data where the
+quality-control codes indicate good data. This means that the field,
+`M4.Wind_Speed_Cup_80m.flag`, should be empty. Check
+the cells:
+
+    ipass = false(size(M4.Wind_Speed_Cup_80m.val));
+
+    for i = 1:numel(ipass)
+        ipass(i) = isempty(M4.Wind_Speed_Cup_80m.flags{i});
+    end
+
+Now, use the logical array to plot a subset of the data that pass the
+quality tests. This should be plotted on top of the plot from the
+previous example:
+
+    hold on
+    plot(M4.Wind_Speed_Cup_80m.date(ipass), ...
+        M4.Wind_Speed_Cup_80m.val(ipass),...
+        'go')
+
+### Example: finding a subset of data
+
+Task: find all data where the wind speed is from a certain direction.
+
+We need to filter all data to focus on winds from a range of directions.
+We’ll do this first by finding the indices of the wind from the
+direction we want:
+
+    WD =M4.Wind_Direction_Vane_88m_mean.val;
+    idir = logical((WD > 135) | (WD < 75));
+    isubset = idir & ipass;
+
+Next, we loop through all of the variables to find the data we want.
+
+    M4Fields = fieldnames(M4);
+
+    for fi = 1:numel(M4Fields)
+        if isfield(M4.(M4Fields{fi}),'height')
+            M4Subset.(M4Fields{fi}).label = M4.(M4Fields{fi}).label;
+            M4Subset.(M4Fields{fi}).units = M4.(M4Fields{fi}).units;
+            M4Subset.(M4Fields{fi}).height = M4.(M4Fields{fi}).height;
+            M4Subset.(M4Fields{fi}).val = M4.(M4Fields{fi}).val(isubset);
+            M4Subset.(M4Fields{fi}).npoints = M4.(M4Fields{fi}).npoints(isubset);
+            M4Subset.(M4Fields{fi}).date = M4.(M4Fields{fi}).date(isubset);
+            M4Subset.(M4Fields{fi}).flags = M4.(M4Fields{fi}).flags{isubset};
+        end
+    end
+
+And the structure `M4Subset` now contains all of the
+data that passes our selection criteria.
