@@ -16,3 +16,4 @@ Confused? Follow these steps.
   4. Debug..
 
 # Automated Processing
+See [Automating TITANIC for windows servers](https://github.com/NREL/TITANIC/wiki/Automating-TITANIC-for-windows-servers) for details.
