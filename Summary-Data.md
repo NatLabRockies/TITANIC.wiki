@@ -1,7 +1,7 @@
 # Low-frequency (10-minute) time-series data files
 
-The ten-minute summary data described in https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data can be concatenated together to create a low-frequency time-series. As with the high-frequency data, this data may be available in a [[MATLAB
-format|matlab-files]] or as [[ASCII|ascii-files]].
+The ten-minute summary data described in https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data can be concatenated together to create a low-frequency time-series. As with the high-frequency data, this data may be available in a [MATLAB
+format](#matlab-files) or as [ASCII](#ascii-files).
 
 ## MATLAB files
 
@@ -11,24 +11,17 @@ each 10-minute interval. For example:
 
 - `all_data.Raw_<Channel_name>_<z>m_mean`
 
- - `…_mean.val` Array of mean values during each
-        10-minute interval, after removing data outside of
-        manufacturer’s limits.
+ - `…_mean.val` Array of mean values during each 10-minute interval, after removing data outside of manufacturer’s limits.
 
- - `…_mean.date`. Array of serial date numbers of
-        the start of the 10-minute interval.
+ - `…_mean.date`. Array of serial date numbers of the start of the 10-minute interval.
 
- - `…_mean.label`. Text string to use as a label
-        for charts, etc.
+ - `…_mean.label`. Text string to use as a label for charts, etc.
 
- - `…_mean.units`. Text string containing a
-        LaTeX-formatted string describing the units, e.g. `'m s^{-1}'`.
+ - `…_mean.units`. Text string containing a LaTeX-formatted string describing the units, e.g. `'m s^{-1}'`.
 
- - `…_mean.height`. The height _z_ above
-        ground [m].
+ - `…_mean.height`. The height _z_ above round [m].
 
- - `…_mean.npoints`. Array of the number of
-        points in each 10-minute interval.
+ - `…_mean.npoints`. Array of the number of points in each 10-minute interval.
 
  - `…_mean.flags`. Cell array of QC codes.
 
@@ -36,26 +29,22 @@ There is another important variable in this file:
 
 - `all_data.version`
 
- - `.version.val` Array of the code version that
-        was used to prepare the data from this time interval.
+ - `.version.val` Array of the code version that was used to prepare the data from this time interval.
 
 ### Example: checking the version of the data
 
-Task: Check which version of the data processing software were used to
-create the data.
+**Task**: Check which version of the data processing software were used to create the data.
 
-Find the unique values in the `all_data.version`
-array. The values in this array should be identical:
+Find the unique values in the `all_data.version` array. The values in this array should be identical:
 
     >> unique(all_data.version.val)
     1.21
 
 ### Example: plotting the time series of wind speed
 
-Task: plot the wind speed at 80 m above ground against time.
+**Task**: plot the wind speed at 80 m above ground against time.
 
-First, start by checking the variables in the workspace, remembering
-that the data is delivered as a large structure:
+First, start by checking the variables in the workspace, remembering that the data is delivered as a large structure:
 
     >> who
     Your variables are:
@@ -63,10 +52,8 @@ that the data is delivered as a large structure:
     M4      tend    tstart 
     >> M4
 
-Note the name of the variable for horizontal wind speed at 80 m above
-ground. Assume for this example that it is
-`M4.Wind_Speed_Cup_80m`. Next, plot the value versus
-time:
+Note the name of the variable for horizontal wind speed at 80 m above ground. Assume for this example that it is
+`M4.Wind_Speed_Cup_80m`. Next, plot the value versus time:
 
     figure
     plot(M4.Wind_Speed_Cup_80m.date, M4.Wind_Speed_Cup_80m.val,'k-')
@@ -78,10 +65,7 @@ This plot includes all data, with no filtering for quality.
 
 ### Example: plotting only good data
 
-Continuing from the previous plot, we need to find data where the
-quality-control codes indicate good data. This means that the field,
-`M4.Wind_Speed_Cup_80m.flag`, should be empty. Check
-the cells:
+Continuing from the previous plot, we need to find data where the quality-control codes indicate good data. This means that the field, `M4.Wind_Speed_Cup_80m.flag`, should be empty. Check the cells:
 
     ipass = false(size(M4.Wind_Speed_Cup_80m.val));
 
@@ -89,9 +73,7 @@ the cells:
         ipass(i) = isempty(M4.Wind_Speed_Cup_80m.flags{i});
     end
 
-Now, use the logical array to plot a subset of the data that pass the
-quality tests. This should be plotted on top of the plot from the
-previous example:
+Now, use the logical array to plot a subset of the data that pass the quality tests. This should be plotted on top of the plot from the previous example:
 
     hold on
     plot(M4.Wind_Speed_Cup_80m.date(ipass), ...
@@ -100,11 +82,9 @@ previous example:
 
 ### Example: finding a subset of data
 
-Task: find all data where the wind speed is from a certain direction.
+**Task**: find all data where the wind speed is from a certain direction.
 
-We need to filter all data to focus on winds from a range of directions.
-We’ll do this first by finding the indices of the wind from the
-direction we want:
+We need to filter all data to focus on winds from a range of directions. We’ll do this first by finding the indices of the wind from the direction we want:
 
     WD =M4.Wind_Direction_Vane_88m_mean.val;
     idir = logical((WD > 135) | (WD < 75));
