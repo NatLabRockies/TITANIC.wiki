@@ -1,4 +1,4 @@
-The calibration file contains information required to convert data acquired by the tower's data acquisition system (e.g. analog voltage signals) into engineering units (degrees, or m/s). It can also be used to correct bad calibrations. it looks like this:
+The [calibration file](TITANIC/local/MetData/M5Twr/M5_calibrations.m) contains information required to convert data acquired by the tower's data acquisition system (e.g. analog voltage signals) into engineering units (degrees, or m/s). It can also be used to correct bad calibrations. it looks like this:
 
 * `calibrations{1}.channel = 65;` the channel number to which the calibration should be applied
 * `calibrations{1}.startdatenum = datenum([2015 01 01 00 00 00]) ;` the start of the period for which the calibration should be applied
