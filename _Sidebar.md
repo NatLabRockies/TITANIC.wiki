@@ -11,6 +11,7 @@ Using TITANIC
 Output Data
 * [Overview of output data](https://github.com/NREL/TITANIC/wiki/Output-Data)
 * [MATLAB High-Frequency Data](https://github.com/NREL/TITANIC/wiki/Matlab-High-Frequency-Data)
+* [ASCII High-Frequency Data](https://github.com/NREL/TITANIC/wiki/ASCII-High-Frequency-Data)
 
 FAQ
 * [Getting started](https://github.com/NREL/TITANIC/wiki/FAQ:-Getting-Started)
