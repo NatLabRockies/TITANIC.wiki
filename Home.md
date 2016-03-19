@@ -13,6 +13,8 @@ TITANIC can:
 * Create plots and web pages for each data file
 * Push data to an archive
 
+See [How Does TITANIC Fit in a Data Processing Workflow](https://github.com/NREL/TITANIC/wiki/How-Does-TITANIC-Fit-in-a-Data-Processing-Workflow%3F) for details.
+
 # What is TITANIC used for?
 TITANIC is used by the National Renewable Energy Laboratory to analyze data from the National Wind Technology Center's M4 and M5 135-m towers. Find out more at https://nwtc.nrel.gov/MetData, and see the most recent data at https://nwtc.nrel.gov/M5. All plots were produced by TITANIC.
 
