@@ -1,6 +1,6 @@
-# 10-minute summary MATLAB data files
+# MATLAB 10-Minute Summary and Derived Data Files
 
-Summary MATLAB data files are generated automatically for every 10-minute period. These file are stored separately from the raw data. The files also have the naming convention <span>`mmddy_HH_MM_SS_FFF.mat`</span>. The files contain multiple structures for each of the channels, the sonic anemometer data, and the derived data.
+MATLAB data files containing statistics and derived data are generated automatically for every 10-minute period. These file are stored separately from the raw data. The files also have the naming convention <span>`mmddy_HH_MM_SS_FFF.mat`</span>. The files contain multiple structures for each of the channels, the sonic anemometer data, and the derived data.
 
 ## Variable Structure
 
