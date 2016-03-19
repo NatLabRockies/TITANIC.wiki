@@ -17,4 +17,4 @@ TITANIC can:
 TITANIC is used by the National Renewable Energy Laboratory to analyze data from the National Wind Technology Center's M4 and M5 135-m towers. Find out more at https://nwtc.nrel.gov/MetData, and see the most recent data at https://nwtc.nrel.gov/M5. All plots were produced by TITANIC.
 
 # How do I use TITANIC?
-There are several different codes included in TITANIC that can have different purposes. Follow the links on the right of this page to find out more about what TITANIC can do.
+TITANIC is a collection of scripts and functions that work together. Follow the links on the right of this page to find out more about what TITANIC can do.
