@@ -1,4 +1,4 @@
-The tower configuration file describes how the tower is set up, the data files, and the different sensors. You will need to set the configuration for your particular tower. This page describes all of the information found in the configuration file.
+The [tower configuration file](TITANIC/local/MetData/M5Twr/M5_config_TDMS.m) describes how the tower is set up, the data files, and the different sensors. You will need to set the configuration for your particular tower. This page describes all of the information found in the configuration file.
 
 **N.B.** The configuration file has to be run, and the `tower` and `datastreams` structures should be saved to a .mat file.
 
