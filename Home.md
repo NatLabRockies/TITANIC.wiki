@@ -1,5 +1,3 @@
-Welcome to the TITANIC wiki!
-
 # What is TITANIC?
 TITANIC stands for _Turbine Inflow Turbulence ANalysIs Code_. This code is designed to analyze data obtained by a research-grade met tower with a focus on providing the data needed for wind energy applications, also known as _turbine inflow_. 
 
@@ -15,6 +13,8 @@ TITANIC can:
 * Create plots and web pages for each data file
 * Push data to an archive
 
+# What is TITANIC used for?
 TITANIC is used by the National Renewable Energy Laboratory to analyze data from the National Wind Technology Center's M4 and M5 135-m towers. Find out more at https://nwtc.nrel.gov/MetData, and see the most recent data at https://nwtc.nrel.gov/M5. All plots were produced by TITANIC.
 
+# How do I use TITANIC?
 There are several different codes included in TITANIC that can have different purposes. Follow the links on the right of this page to find out more about what TITANIC can do.
