@@ -1,7 +1,6 @@
 # Low-frequency (10-minute) time-series data files
 
-The ten-minute summary data described in ?? can be concatenated together to create a low-frequency time-series. As
-with the high-frequency data, this data may be available in a MATLAB
+The ten-minute summary data described in https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data can be concatenated together to create a low-frequency time-series. As with the high-frequency data, this data may be available in a MATLAB
 format or as ASCII.
 
 ## MATLAB files
@@ -127,5 +126,26 @@ Next, we loop through all of the variables to find the data we want.
         end
     end
 
-And the structure `M4Subset` now contains all of the
-data that passes our selection criteria.
+And the structure `M4Subset` now contains all of the data that passes our selection criteria.
+
+## ASCII files
+
+The ASCII concatenated 10-minute summary data file has 2 header lines and then data lines.
+
+The header lines are:
+
+1.  Variable names
+
+2.  Units
+
+The data lines are comma-separated, fixed width fields. Each row includes the values for a different 10-minute interval. Each column is a different variable. For a description of the variables that are included, see the description of the data products in https://github.com/NREL/TITANIC/wiki/Matlab-10-minute-Data. 
+
+Quality-control codes are also used, but have been simplified in the text file compared to the MATLAB data. Quality-control codes are included in the column `<var\_name>_QC`. The following codes are used:
+
+- **1**: pass
+
+-**0**: flag
+
+-**-1**: fail.
+
+Missing data are given the value **-999**. The reader is requested to confirm the data format (e.g. integer or _n_-digit precision) before filtering to remove missing data.
