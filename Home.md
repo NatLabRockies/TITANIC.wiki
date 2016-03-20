@@ -20,3 +20,23 @@ TITANIC is used by the National Renewable Energy Laboratory to analyze data from
 
 # How do I use TITANIC?
 TITANIC is a collection of scripts and functions that work together. Follow the links on the right of this page to find out more about what TITANIC can do.
+
+# What do I need to use TITANIC?
+1. MATLAB.
+2. Sense of humor.
+
+# How do I Get Started?
+Click on the "Download ZIP" button on the lower right of this page. Then, see [Getting Started](https://github.com/NREL/TITANIC/wiki/FAQ:-Getting-Started). 
+
+# Where's the Documentation?
+Most of the code and outputs are documented in the [TITANIC wiki](https://github.com/NREL/TITANIC/wiki/).
+
+# How Do I Report Issues or Errors?
+Please use the [issue-tracker](https://github.com/NREL/TITANIC/issues) to report issues.
+
+# Who Maintains and Contributes to This Code?
+This code is maintained by:
+* [Andy Clifton](mailto:andrew.clifton@nrel.gov) (National Renewable Energy Laboratory)
+
+Project contributors include:
+* Jenni Rinker (Duke University)
