@@ -1,9 +1,20 @@
 Confused? Follow these steps.
 
+# Install the Code
+Unpack the .zip file. You will find the following directory structure: 
+- `MATLAB source code` contains the meat of the TITANIC code.
+- `/local/MetData/M5Twr` contains raw test data.
+- `webserver` represents a web server. This will be your pseudo web output, corresponding to the archives at http://wind.nrel.gov/MetData/135mData/M5Twr/
+
 # Try out TITANIC with sample data
-1. Copy this repository to your computer
-2. Modify `AdminCodeTester.m` to have the right paths to codes and the sample M5 tower data (replace all instances of "blah" with something more appropriate)
-3. Run `AdminCodeTester.m`.
+1. Modify `AdminCodeTester.m` to have the right paths. Change `C:\blah\`, etc to the path to the directory you just created. 
+2. Run `AdminCodeTester.m`. Each cell has a different purpose: 
+  1. The first few cells set your paths. Check these are correct.
+  1. `TowerRunAnalysis.m`: read in a raw data file and analyse the data. Push results to file in the directory, and push files to the web.
+  2. `TowerPlotSummaryData.m`: create summaries of data for arbitrary periods.
+  3. `TowerDeleteCorruptData.m`: check the web archive for damaged files
+  4. `TowerExportMonthlyData.m`: export summaries of data as .txt and matlab files to a web server
+  5. `TowerCopy20HzData.m`: copy the highest resolution data to the web server
 
 # Try TITANIC with your own data
 1. Create a `local\<name of tower>` directory, and populate it with one or two days of data files.
