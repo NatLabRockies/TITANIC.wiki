@@ -1,7 +1,7 @@
 Confused? Follow these steps.
 
 # Install the Code
-Unpack the .zip file. You will find the following directory structure: 
+Click on the "Download ZIP" button at https://github.com/NREL/TITANIC. Then, unpack the .zip file. You will find the following directory structure: 
 - `MATLAB source code` contains the meat of the TITANIC code.
 - `/local/MetData/M5Twr` contains raw test data.
 - `webserver` represents a web server. This will be your pseudo web output, corresponding to the archives at http://wind.nrel.gov/MetData/135mData/M5Twr/
